@@ -1,0 +1,43 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local runtime data, models, profiles, and logs
+data/
+logs/
+
+# Bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.spec
+*.zip
+*.egg-info/
+
+# Databases, logs, model weights, embeddings, and environment files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+*.log.*
+*.npy
+*.npz
+*.onnx
+*.env
+*.env.*
+
+# Internal planning notes & IDE settings
+Kurallar.txt
+Proje Mimarisi.txt
+.vscode/
+.idea/
+
+# OS metadata
+Thumbs.db
+.DS_Store
+Desktop.ini

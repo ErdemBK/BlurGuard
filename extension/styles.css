@@ -1,0 +1,45 @@
+/*
+ * BlurGuard - DOM Maskeleme Stilleri (extension/styles.css)
+ *
+ * Sıfır Kaydırma Gecikmesi (0 ms Scroll Lag) İlkesi:
+ * Harici bir ekran katmanı (overlay) yerine doğrudan <img> ve <video> DOM
+ * öğelerine GPU hızlandırmalı CSS filter uygulanır; böylece sayfa ne kadar
+ * hızlı kaydırılırsa kaydırılsın bulanıklık görselle kilitli hareket eder.
+ *
+ * ÖNEMLİ: Kullanıcıların sayfa kaydırma (wheel/touch) ve video oynatıcı
+ * kontrollerini engellememek için pointer-events: none KULLANILMAZ.
+ */
+
+.blurguard-blocked {
+    filter: blur(36px) brightness(0.4) !important;
+    -webkit-filter: blur(36px) brightness(0.4) !important;
+    transition: filter 0.12s ease-out !important;
+}
+
+.blurguard-face-blur-box {
+    position: fixed !important;
+    backdrop-filter: blur(28px) brightness(0.6) !important;
+    -webkit-backdrop-filter: blur(28px) brightness(0.6) !important;
+    border-radius: 10px !important;
+    pointer-events: none !important;
+    z-index: 2147483640 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: rgba(15, 17, 23, 0.18) !important;
+    transition: left 55ms linear, top 55ms linear, width 55ms linear, height 55ms linear !important;
+}
+
+.blurguard-face-blur-box.blurguard-doc-box {
+    position: absolute !important;
+}
+
+.blurguard-face-blur-box.blurguard-img-box,
+.blurguard-face-blur-box.blurguard-syncing,
+.blurguard-face-blur-box.blurguard-instant {
+    transition: none !important;
+}
+
+.blurguard-face-blur-box.blurguard-clipped-top {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}

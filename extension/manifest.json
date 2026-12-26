@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "BlurGuard",
+  "version": "2.1.0",
+  "description": "BlurGuard: Yerel yapay zeka ile seçili kişilerin yüzlerini görsel ve videolarda 0 ms kaydırma gecikmesiyle bulanıklaştırır ve engeller.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "BlurGuard"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ]
+    }
+  ]
+}
