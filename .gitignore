@@ -32,6 +32,8 @@ dist/
 *.env.*
 
 # Internal planning notes & IDE settings
+AGENTS.md
+docs/*.md
 Kurallar.txt
 Proje Mimarisi.txt
 .vscode/
